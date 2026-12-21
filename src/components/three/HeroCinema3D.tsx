@@ -88,7 +88,6 @@ export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }
     scene.add(stageGroup);
 
     const loader = new THREE.TextureLoader();
-    const createdVideos: HTMLVideoElement[] = [];
     const createdTextures: THREE.Texture[] = [];
     const screenMeshes: {
       group: THREE.Group;
@@ -125,57 +124,29 @@ export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }
       frameBack.position.z = -0.05;
       cardGroup.add(frameBack);
 
+      // Start with dark slate tone (no bright white flash/blink before image loads)
       const planeMat = new THREE.MeshStandardMaterial({
-        color: 0xffffff,
-        roughness: 0.3,
+        color: 0x1d2130,
+        roughness: 0.32,
         metalness: 0.05,
       });
 
-      const directVideo =
-        reel.videoUrl &&
-        (reel.videoUrl.startsWith('/uploads/') ||
-          /\.(mp4|webm|mov|m4v|ogg)(\?.*)?$/i.test(reel.videoUrl) ||
-          reel.videoUrl.startsWith('data:video/'))
-          ? reel.videoUrl
-          : '';
+      const fallbackPosters = [
+        '/posters/wedding-reel.jpg',
+        '/posters/car-delivery.jpg',
+        '/posters/brand-promo.jpg',
+        '/posters/corporate-gala.jpg',
+      ];
+      const imageUrl = reel.posterUrl || fallbackPosters[i % fallbackPosters.length];
 
-      // Load cover image immediately so the screen is never blank while video buffers
-      if (reel.posterUrl) {
-        loader.load(reel.posterUrl, (tex) => {
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-          createdTextures.push(tex);
-          if (!planeMat.map) {
-            planeMat.map = tex;
-            planeMat.needsUpdate = true;
-          }
-        });
-      }
-
-      // If this reel has an uploaded MP4/WebM video, stream it LIVE (muted & looping) on the 3D screen!
-      if (directVideo) {
-        const videoEl = document.createElement('video');
-        videoEl.src = directVideo;
-        videoEl.crossOrigin = 'anonymous';
-        videoEl.muted = true;
-        videoEl.loop = true;
-        videoEl.playsInline = true;
-        videoEl.preload = 'auto';
-        createdVideos.push(videoEl);
-
-        const activateVideoTexture = () => {
-          const videoTex = new THREE.VideoTexture(videoEl);
-          videoTex.colorSpace = THREE.SRGBColorSpace;
-          videoTex.minFilter = THREE.LinearFilter;
-          videoTex.magFilter = THREE.LinearFilter;
-          createdTextures.push(videoTex);
-          planeMat.map = videoTex;
-          planeMat.needsUpdate = true;
-        };
-
-        videoEl.addEventListener('loadeddata', activateVideoTexture, { once: true });
-        videoEl.play().catch(() => {});
-      }
+      loader.load(imageUrl, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        createdTextures.push(tex);
+        planeMat.color.setHex(0xffffff);
+        planeMat.map = tex;
+        planeMat.needsUpdate = true;
+      });
 
       const screenPlane = new THREE.Mesh(new THREE.PlaneGeometry(screenW, screenH), planeMat);
       screenPlane.position.z = 0.005;
@@ -304,11 +275,6 @@ export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }
       cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onPointerMove);
       window.removeEventListener('resize', onResize);
-      createdVideos.forEach((v) => {
-        v.pause();
-        v.removeAttribute('src');
-        v.load();
-      });
       createdTextures.forEach((t) => t.dispose());
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
