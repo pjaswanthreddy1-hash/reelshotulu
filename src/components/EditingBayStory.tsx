@@ -380,59 +380,44 @@ export const EditingBayStory: React.FC<EditingBayStoryProps> = ({
             FINAL REEL
           </div>
 
-          {/* Bottom Control Strip with dedicated one-thumb slider for phones */}
+          {/* Clean Bottom Control Strip */}
           <div
             onPointerDown={(e) => e.stopPropagation()}
-            className="absolute bottom-3 inset-x-3 z-30 space-y-2 font-mono-tech text-[10px] text-zinc-200 bg-[#141722]/92 border border-white/15 px-3 py-2 backdrop-blur-md"
+            className="absolute bottom-3 inset-x-3 z-30 flex items-center justify-between gap-2 font-mono-tech text-[10px] text-zinc-200 bg-[#141722]/90 border border-white/15 px-3 py-1.5 backdrop-blur-md"
           >
-            <div className="flex items-center gap-2.5">
-              <span className="text-[9px] text-zinc-400 shrink-0">RAW</span>
-              <input
-                type="range"
-                min={5}
-                max={95}
-                value={splitPercent}
-                onChange={(e) => setSplitPercent(Number(e.target.value))}
-                aria-label="Compare raw clip and final reel"
-                className="w-full accent-[#D9251A] h-1.5 cursor-pointer touch-none"
-              />
-              <span className="text-[9px] text-[#FF6B57] shrink-0">FINAL</span>
+            <div className="flex items-center gap-2">
+              {hasVideoMode && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setIsPlaying((p) => !p)}
+                    className="w-6 h-6 bg-[#D9251A] hover:bg-[#ef3226] text-white flex items-center justify-center cursor-pointer"
+                    aria-label={isPlaying ? 'Pause comparison videos' : 'Play comparison videos'}
+                  >
+                    {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-white ml-0.5" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMuted((m) => !m)}
+                    className="w-6 h-6 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                    aria-label={muted ? 'Unmute final reel' : 'Mute final reel'}
+                  >
+                    {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleRestart}
+                    className="w-6 h-6 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                    aria-label="Restart synced videos"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                  </button>
+                </>
+              )}
+              {!hasVideoMode && <span>4K • 60FPS</span>}
             </div>
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                {hasVideoMode && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => setIsPlaying((p) => !p)}
-                      className="w-6 h-6 bg-[#D9251A] hover:bg-[#ef3226] text-white flex items-center justify-center cursor-pointer"
-                      aria-label={isPlaying ? 'Pause comparison videos' : 'Play comparison videos'}
-                    >
-                      {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-white ml-0.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setMuted((m) => !m)}
-                      className="w-6 h-6 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
-                      aria-label={muted ? 'Unmute final reel' : 'Mute final reel'}
-                    >
-                      {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleRestart}
-                      className="w-6 h-6 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
-                      aria-label="Restart synced videos"
-                    >
-                      <RotateCcw className="w-3 h-3" />
-                    </button>
-                  </>
-                )}
-                {!hasVideoMode && <span>4K • 60FPS</span>}
-              </div>
-              <span className="text-zinc-400">DRAG HANDLE OR BAR</span>
-              <span>{hasVideoMode ? videoTimecode : 'GRADED'}</span>
-            </div>
+            <span className="text-[#FF6B57] font-semibold">SLIDE ◄ ►</span>
+            <span>{hasVideoMode ? videoTimecode : 'GRADED'}</span>
           </div>
         </div>
 
