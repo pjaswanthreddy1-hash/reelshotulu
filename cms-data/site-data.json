@@ -293,7 +293,7 @@
       "location": "Hyderabad",
       "duration": "0:42",
       "views": "4K • 60FPS",
-      "posterUrl": "/posters/wedding-reel.jpg",
+      "posterUrl": "https://raw.githubusercontent.com/pjaswanthreddy1-hash/reelshotulu/main/cms-media/1797871267790-IMG_9570.png",
       "videoUrl": "",
       "externalUrl": "https://instagram.com/reelshotulu",
       "storySummary": "Candid rituals, warm marigold lighting, and couple moments cut into a clean vertical wedding highlight reel.",
@@ -506,5 +506,5 @@
     "showDigitalCard": true,
     "showBooking": true
   },
-  "updatedAt": "2026-12-21T16:39:12.784Z"
+  "updatedAt": "2026-12-21T16:41:21.909Z"
 }
