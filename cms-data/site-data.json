@@ -58,7 +58,7 @@
   "reelCategories": [
     "Weddings",
     "Car Delivery",
-    "Brand Promo",
+    "Devotional",
     "Corporate"
   ],
   "services": [
@@ -329,7 +329,7 @@
       "id": "reel-brand-1",
       "title": "Café & Product Promo Reel",
       "client": "Brand Promotion Sample",
-      "category": "Brand Promo",
+      "category": "Devotional",
       "location": "Hyderabad",
       "duration": "0:27",
       "views": "BRAND REEL",
@@ -506,5 +506,5 @@
     "showDigitalCard": true,
     "showBooking": true
   },
-  "updatedAt": "2026-12-21T16:22:47.580Z"
+  "updatedAt": "2026-12-21T16:34:07.391Z"
 }
