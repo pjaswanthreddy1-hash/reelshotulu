@@ -1,0 +1,510 @@
+{
+  "brand": {
+    "name": "REELSHOTULU",
+    "pillars": [
+      "SHOOT",
+      "EDIT",
+      "CREATE"
+    ],
+    "tagline": "Let's Turn Your Moments Into Timeless Memories!",
+    "businessTagline": "Grow Your Business with Reelshotulu!",
+    "city": "HYDERABAD",
+    "phones": [
+      "77603 82748",
+      "7680020613"
+    ],
+    "whatsappNumber": "917680020613",
+    "email": "reelshotulu@gmail.com",
+    "instagramHandle": "@reelshotulu",
+    "instagramUrl": "https://instagram.com/reelshotulu",
+    "youtubeUrl": "https://youtube.com",
+    "announcementEnabled": true,
+    "announcementText": "NOW TAKING BOOKINGS IN HYDERABAD — EVENTS, CAR DELIVERIES, BRAND REELS & VIDEO EDITING"
+  },
+  "hero": {
+    "badge": "HYDERABAD • REEL SHOOTS & VIDEO EDITING",
+    "headlineLine1": "SHOOT. EDIT. CREATE.",
+    "headlineLine2": "TURN MOMENTS INTO",
+    "headlineAccent": "REELS.",
+    "subheadline": "Cinematic reel shoots, event coverage, and clean video editing across Hyderabad — for weddings, car deliveries, family celebrations, and growing brands.",
+    "primaryCta": "Book Your Shoot",
+    "secondaryCta": "Explore Reels",
+    "featuredReelId": "reel-wedding-1",
+    "stats": [
+      {
+        "id": "stat-1",
+        "value": "4K 60FPS",
+        "label": "Crisp Vertical & Cinema Capture"
+      },
+      {
+        "id": "stat-2",
+        "value": "24–48 HR",
+        "label": "Fast Reel Turnaround"
+      },
+      {
+        "id": "stat-3",
+        "value": "HYDERABAD",
+        "label": "Events, Brands & Remote Edits"
+      }
+    ]
+  },
+  "editingBay": {
+    "rawVideoUrl": "",
+    "finalVideoUrl": "",
+    "posterUrl": "/posters/car-delivery.jpg",
+    "title": "RAW CAMERA FOOTAGE VS. THE FINAL CUT",
+    "subtitle": "Slide across the frame to compare ungraded raw camera footage against our color-graded, beat-synced final export."
+  },
+  "reelCategories": [
+    "Weddings",
+    "Car Delivery",
+    "Brand Promo",
+    "Corporate"
+  ],
+  "services": [
+    {
+      "id": "srv-weddings",
+      "category": "event",
+      "title": "Weddings",
+      "shortDesc": "Cinematic vertical reels for Haldi, Sangeet, Pellikuthuru, and Muhurtham moments.",
+      "storyHook": "Warm, candid wedding moments edited cleanly so you can relive and share them right away.",
+      "storyBeats": [
+        "Pre-event arrival for decor details, family candid moments, and couple portraits.",
+        "Stabilized coverage of key rituals, entries, and joyful reactions without getting in the way.",
+        "Cleanly color-graded vertical reels synced to music and delivered within 24–48 hours."
+      ],
+      "turnaround": "24–48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "rings",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "srv-engagements",
+      "category": "event",
+      "title": "Engagements",
+      "shortDesc": "Ring-exchange details, couple walk-ins, and heartfelt family highlight reels.",
+      "storyHook": "The ring exchange, the smiles, and the celebration — captured cleanly in vertical cinema.",
+      "storyBeats": [
+        "Close-up ring shots, floral stage setup, and relaxed couple portraits before guests gather.",
+        "Smooth gimbal angles during the ring exchange, applause, and family greetings.",
+        "Warm filmic edit ready to post on Instagram & share with family."
+      ],
+      "turnaround": "24 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "gem",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "srv-receptions",
+      "category": "event",
+      "title": "Receptions",
+      "shortDesc": "Evening stage entries, lighting atmosphere, dance highlights, and guest moments.",
+      "storyHook": "Low-light evening elegance framed cleanly for your reception highlight reel.",
+      "storyBeats": [
+        "Grand couple entry tracked smoothly with compact low-light cinema gear.",
+        "Stage portraits, couple dances, and warm candid guest interactions.",
+        "Balanced evening color grade and crisp music-synced highlight reel."
+      ],
+      "turnaround": "24–48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "sparkles",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "srv-birthdays",
+      "category": "event",
+      "title": "Birthdays",
+      "shortDesc": "Lively party reels, cake-cutting slow-motion, and candid family & friend memories.",
+      "storyHook": "Keep the energy, laughter, and cake-cut cheers alive in a punchy highlight reel.",
+      "storyBeats": [
+        "Theme decor showcase and candid arrival moments.",
+        "Cake cutting in smooth slow-motion plus fun clips with friends and family.",
+        "Upbeat edited reel delivered quickly while the celebration is still fresh."
+      ],
+      "turnaround": "24 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "cake",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "srv-naming",
+      "category": "event",
+      "title": "Naming Ceremonies",
+      "shortDesc": "Gentle, heartwarming reels for cradle ceremonies and family blessings.",
+      "storyHook": "Soft details, proud grandparents, and a sweet keepsake your family will treasure.",
+      "storyBeats": [
+        "Delicate close-ups of the cradle, decor, and tiny details before the ceremony begins.",
+        "Unobtrusive coverage of the naming ritual and elders’ blessings.",
+        "Warm, acoustic-scored vertical film crafted for family keepsakes."
+      ],
+      "turnaround": "24–48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "baby",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "srv-saree",
+      "category": "event",
+      "title": "Saree Ceremonies",
+      "shortDesc": "Graceful Half-Saree & Langa Voni reels highlighting silk, jewelry, and tradition.",
+      "storyHook": "Celebrating heritage, silk, and family pride with rich, natural color grading.",
+      "storyBeats": [
+        "Portrait session highlighting traditional jewelry, flowers, and silk textures.",
+        "Ritual blessings, lamp lighting, and candid family moments.",
+        "Rich warm color grade with smooth transitions."
+      ],
+      "turnaround": "24–48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "crown",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "srv-poojas",
+      "category": "event",
+      "title": "Religious Poojas & Traditional Celebrations",
+      "shortDesc": "Respectful coverage for Gruhapravesham, Vratams, and traditional family poojas.",
+      "storyHook": "Capturing sacred rituals, lamps, and family devotion quietly and respectfully.",
+      "storyBeats": [
+        "Morning decor, brass lamps, mango torans, and rangoli details.",
+        "Respectful, quiet coverage of homam, chants, and family rituals.",
+        "Peaceful, cleanly edited vertical memory reel."
+      ],
+      "turnaround": "24–48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "flame",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "srv-corporate",
+      "category": "event",
+      "title": "Corporate Events",
+      "shortDesc": "Clean event recaps, launch highlights, speaker clips, and team celebration reels.",
+      "storyHook": "Sharp, professional vertical edits tailored for LinkedIn and Instagram.",
+      "storyBeats": [
+        "Venue setup, brand visuals, and guest arrival shots.",
+        "Keynote moments, awards, networking, and crisp audio bites.",
+        "Cleanly paced corporate highlight reel with subtle titles."
+      ],
+      "turnaround": "24–48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "briefcase",
+      "featured": false,
+      "visible": true
+    },
+    {
+      "id": "srv-car-delivery",
+      "category": "event",
+      "title": "New Car Delivery Videos",
+      "shortDesc": "Showroom cloth unveilings, key handover, badge details, and smooth rolling shots.",
+      "storyHook": "Your dream car delivery deserves a reveal reel you can share the very same evening.",
+      "storyBeats": [
+        "Detail shots of badges, headlights, interior, and the showroom reveal cover.",
+        "The silk cover pull, family smiles, key handover, and ignition sound.",
+        "Beat-synced speed ramps and clean grading delivered fast."
+      ],
+      "turnaround": "Same / Next Day",
+      "startingPrice": "Custom Quote",
+      "icon": "car",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "srv-brand-promos",
+      "category": "event",
+      "title": "Brand Promotions & Special Events",
+      "shortDesc": "Store launches, café showcases, product reels, and local Hyderabad brand promos.",
+      "storyHook": "Clean, eye-catching visuals designed to present your business at its best.",
+      "storyBeats": [
+        "Simple concept & shot list aligned with your product or store vibe.",
+        "Crisp product close-ups, ambiance shots, and founder/team clips.",
+        "Ready-to-post vertical promotional reel tailored for Instagram."
+      ],
+      "turnaround": "48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "megaphone",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "srv-reel-shoots",
+      "category": "digital",
+      "title": "Reel Shoots & Cinematic Videos",
+      "shortDesc": "Agile vertical 4K shoots for creators, cafés, events, and local businesses.",
+      "storyHook": "Fast, mobile cinema setup that moves easily and catches natural angles.",
+      "storyBeats": [
+        "Quick shot planning and audio selection before rolling.",
+        "Smooth stabilized camera movement and crisp framing.",
+        "Upload-ready 4K vertical reel optimized for Instagram & Shorts."
+      ],
+      "turnaround": "24–48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "film",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "srv-video-editing",
+      "category": "digital",
+      "title": "Professional Video Editing",
+      "shortDesc": "Send us your raw clips — get back a clean, beat-synced, color-graded reel.",
+      "storyHook": "Already have footage? We handle the pacing, sound design, transitions, and color.",
+      "storyBeats": [
+        "Story-first clip selection and clean rhythm pacing.",
+        "Speed ramps, subtle sound effects, and clean text titles where needed.",
+        "Natural filmic color grading plus revision support."
+      ],
+      "turnaround": "24–48 Hours",
+      "startingPrice": "Custom Quote",
+      "icon": "scissors",
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "srv-social-media",
+      "category": "digital",
+      "title": "Social Media Management",
+      "shortDesc": "Consistent monthly reel production, content planning, and page management for businesses.",
+      "storyHook": "Grow Your Business with Reelshotulu — steady, quality content every week.",
+      "storyBeats": [
+        "Monthly reel ideas and practical shooting schedule.",
+        "Batch on-location shooting & consistent brand editing style.",
+        "Organized delivery, captions, and regular posting support."
+      ],
+      "turnaround": "Monthly Plan",
+      "startingPrice": "Custom Quote",
+      "icon": "trending",
+      "featured": true,
+      "visible": true
+    }
+  ],
+  "reels": [
+    {
+      "id": "reel-wedding-1",
+      "title": "Telugu Wedding — Muhurtham Highlight",
+      "client": "Wedding Coverage Sample",
+      "category": "Weddings",
+      "location": "Hyderabad",
+      "duration": "0:42",
+      "views": "4K • 60FPS",
+      "posterUrl": "/posters/wedding-reel.jpg",
+      "videoUrl": "",
+      "externalUrl": "https://instagram.com/reelshotulu",
+      "storySummary": "Candid rituals, warm marigold lighting, and couple moments cut into a clean vertical wedding highlight reel.",
+      "editTags": [
+        "Speed Ramps",
+        "Warm LUT",
+        "Vertical 9:16"
+      ],
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "reel-car-1",
+      "title": "Showroom Car Delivery Reveal",
+      "client": "New Car Delivery Sample",
+      "category": "Car Delivery",
+      "location": "Hyderabad",
+      "duration": "0:31",
+      "views": "SAME-DAY CUT",
+      "posterUrl": "/posters/car-delivery.jpg",
+      "videoUrl": "",
+      "externalUrl": "https://instagram.com/reelshotulu",
+      "storySummary": "Dramatic showroom cover reveal, badge macros, key handover, and smooth exterior shots synced to the beat.",
+      "editTags": [
+        "Audio Sync",
+        "Match Cuts",
+        "Clean Grade"
+      ],
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "reel-brand-1",
+      "title": "Café & Product Promo Reel",
+      "client": "Brand Promotion Sample",
+      "category": "Brand Promo",
+      "location": "Hyderabad",
+      "duration": "0:27",
+      "views": "BRAND REEL",
+      "posterUrl": "/posters/brand-promo.jpg",
+      "videoUrl": "",
+      "externalUrl": "https://instagram.com/reelshotulu",
+      "storySummary": "Crisp slow-motion product pours, ambiance shots, and tight pacing built for local Hyderabad cafés and stores.",
+      "editTags": [
+        "Slow-Mo",
+        "Foley SFX",
+        "Promo Cut"
+      ],
+      "featured": true,
+      "visible": true
+    },
+    {
+      "id": "reel-corp-1",
+      "title": "Corporate Event & Stage Recap",
+      "client": "Corporate Coverage Sample",
+      "category": "Corporate",
+      "location": "Hyderabad",
+      "duration": "0:50",
+      "views": "EVENT RECAP",
+      "posterUrl": "/posters/corporate-gala.jpg",
+      "videoUrl": "",
+      "externalUrl": "https://instagram.com/reelshotulu",
+      "storySummary": "Stage lighting, speaker highlights, and crowd energy condensed into a sharp, shareable corporate reel.",
+      "editTags": [
+        "Clean Titles",
+        "Audio Mix",
+        "4K Vertical"
+      ],
+      "featured": false,
+      "visible": true
+    }
+  ],
+  "processChapters": [
+    {
+      "id": "proc-1",
+      "number": "01",
+      "phase": "SHOOT",
+      "pillarTitle": "Creative Vision",
+      "headline": "Thoughtful Framing Without Disrupting Your Moment.",
+      "story": "We plan the key angles before the event begins and shoot with agile, stabilized rigs so we capture genuine smiles, rituals, and product details naturally.",
+      "metricsLabel": "4K 60FPS • STABILIZED CAPTURE",
+      "gearNotes": [
+        "Pro Mobile & Cinema Rig",
+        "3-Axis Gimbal Stabilization",
+        "Clean Natural & Accent Lighting",
+        "Crisp On-Set Audio Capture"
+      ]
+    },
+    {
+      "id": "proc-2",
+      "number": "02",
+      "phase": "EDIT",
+      "pillarTitle": "High-Quality Output",
+      "headline": "Clean Pacing, Beat Sync & Natural Color Grading.",
+      "story": "Good editing makes a reel feel effortless. We shape the story with smooth speed ramps, subtle sound effects, and balanced color grading tailored to the mood of your occasion.",
+      "metricsLabel": "BEAT SYNC • COLOR GRADE • SFX",
+      "gearNotes": [
+        "Story-First Pacing",
+        "Smooth Speed-Ramp Transitions",
+        "Subtle Foley & Music Sync",
+        "Consistent Color Grading"
+      ]
+    },
+    {
+      "id": "proc-3",
+      "number": "03",
+      "phase": "CREATE",
+      "pillarTitle": "Reliable & Professional",
+      "headline": "On Time on Set. Fast, Organized Delivery.",
+      "story": "You should not have to wait weeks to share your memories. We show up prepared, communicate clearly, and deliver upload-ready vertical reels promptly.",
+      "metricsLabel": "RELIABLE HYDERABAD TEAM",
+      "gearNotes": [
+        "Punctual On-Location Arrival",
+        "Fast 24–48hr Turnaround",
+        "Instagram & Shorts Ready Format",
+        "Direct Cloud & WhatsApp Sharing"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-blitz",
+      "name": "SINGLE REEL SHOOT",
+      "badge": "QUICK SHOOT",
+      "price": "Get Quote",
+      "subtitle": "Great for New Car Deliveries, Birthdays, Portraits & Single-Reel Shoots",
+      "delivery": "24hr Delivery",
+      "features": [
+        "On-Location Shoot in Hyderabad",
+        "1 Professionally Edited 4K Vertical Reel",
+        "Music Sync, Smooth Transitions & Color Grade",
+        "High-Quality Upload-Ready File via Cloud / WhatsApp"
+      ],
+      "popular": false,
+      "visible": true
+    },
+    {
+      "id": "pkg-story",
+      "name": "EVENT REELS PACK",
+      "badge": "POPULAR",
+      "price": "Get Quote",
+      "subtitle": "Ideal for Weddings, Engagements, Saree Ceremonies & Receptions",
+      "delivery": "24–48hr Delivery",
+      "features": [
+        "Dedicated Event Reel Coverage",
+        "Multiple Edited Vertical Reels (Entry, Rituals & Highlights)",
+        "Stabilized Shoot + Natural Filmic Color Grading",
+        "Revision Support & Fast Delivery"
+      ],
+      "popular": true,
+      "visible": true
+    },
+    {
+      "id": "pkg-growth",
+      "name": "BUSINESS & BRAND PLAN",
+      "badge": "FOR BRANDS",
+      "price": "Get Quote",
+      "subtitle": "Monthly Reels, Product Shoots & Social Media Management",
+      "delivery": "Monthly Retainer",
+      "features": [
+        "Scheduled Monthly Reel Shoots at Your Store / Office",
+        "Concept Planning & Promotional Editing",
+        "Consistent Visual Look for Your Brand Page",
+        "Social Media Posting & Management Option"
+      ],
+      "popular": false,
+      "visible": true
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "test-1",
+      "clientName": "Car Delivery Client",
+      "eventOrBrand": "Showroom Delivery Shoot",
+      "location": "Hyderabad",
+      "quote": "Super smooth experience at the showroom. Loved how cleanly the reveal and family reactions were put together — we received the edited reel quickly.",
+      "impactBadge": "Fast Turnaround",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "test-2",
+      "clientName": "Wedding Family",
+      "eventOrBrand": "Wedding & Reception Reels",
+      "location": "Hyderabad",
+      "quote": "Very polite and punctual on set. Having crisp vertical reels ready to share right after the ceremony made everyone in the family so happy.",
+      "impactBadge": "Event Coverage",
+      "rating": 5,
+      "visible": true
+    },
+    {
+      "id": "test-3",
+      "clientName": "Local Business Owner",
+      "eventOrBrand": "Brand Promo & Editing",
+      "location": "Hyderabad",
+      "quote": "Clean shots, neat color grading, and easy communication from shoot day to final export. Reliable team for regular business reels.",
+      "impactBadge": "Brand Promo",
+      "rating": 5,
+      "visible": true
+    }
+  ],
+  "sections": {
+    "showHero": true,
+    "showServices": true,
+    "showPortfolio": true,
+    "showEditingBay": true,
+    "showProcess": true,
+    "showPackages": true,
+    "showTestimonials": true,
+    "showDigitalCard": true,
+    "showBooking": true
+  },
+  "updatedAt": "2026-12-21T15:50:53.694Z"
+}
