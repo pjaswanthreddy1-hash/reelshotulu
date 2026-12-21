@@ -327,7 +327,7 @@
     },
     {
       "id": "reel-brand-1",
-      "title": "Café & Product Promo Reel",
+      "title": "Devotional puja",
       "client": "Brand Promotion Sample",
       "category": "Devotional",
       "location": "Hyderabad",
@@ -336,7 +336,7 @@
       "posterUrl": "https://raw.githubusercontent.com/pjaswanthreddy1-hash/reelshotulu/main/cms-media/1797871118790-IMG_9573.jpeg",
       "videoUrl": "",
       "externalUrl": "https://www.instagram.com/reel/DgOsapiTEwM/?knvt=MTg4cjF0NW8zcWZjNA==",
-      "storySummary": "",
+      "storySummary": "Capturing the divine atmosphere, abhishekam rituals, and sacred temple moments",
       "editTags": [
         "Slow-Mo",
         "Foley SFX",
@@ -347,7 +347,7 @@
     },
     {
       "id": "reel-corp-1",
-      "title": "Corporate Event & Stage Recap",
+      "title": "Corporate & college events",
       "client": "Corporate Coverage Sample",
       "category": "Corporate",
       "location": "Hyderabad",
@@ -506,5 +506,5 @@
     "showDigitalCard": true,
     "showBooking": true
   },
-  "updatedAt": "2026-12-21T17:48:58.078Z"
+  "updatedAt": "2026-12-21T17:53:58.963Z"
 }
