@@ -499,12 +499,12 @@
     "showHero": true,
     "showServices": true,
     "showPortfolio": true,
-    "showEditingBay": true,
+    "showEditingBay": false,
     "showProcess": true,
     "showPackages": true,
     "showTestimonials": true,
     "showDigitalCard": true,
     "showBooking": true
   },
-  "updatedAt": "2026-12-21T15:50:53.694Z"
+  "updatedAt": "2026-12-21T16:22:47.580Z"
 }
