@@ -4,18 +4,17 @@ import type { ReelItem } from '../../types';
 
 interface HeroCinema3DProps {
   reels: ReelItem[];
-  activeIndex: number;
 }
 
 /**
  * Warm-lit Deep Slate 3D Cinema Soundstage for the Hero:
- * Uses rich midnight-charcoal atmosphere with warm tungsten/amber & crimson studio lighting
- * so the textured 9:16 vertical cinema monolith screens glow naturally instead of sitting in flat black.
+ * - Images-only (zero flicker)
+ * - Auto-cycles focus smoothly inside Three.js with ZERO React re-renders
+ * - Pauses WebGL rendering automatically via IntersectionObserver when scrolled off-screen
+ *   so scrolling down the rest of the page stays 60-120fps silky smooth!
  */
-export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }) => {
+export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const activeIndexRef = useRef(activeIndex);
-  activeIndexRef.current = activeIndex;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -38,10 +37,11 @@ export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }
     });
 
     const { w, h } = getSize();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Cap DPR at 1.5 for crisp visuals without mobile GPU scroll slowdown
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(w, h);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
+    renderer.toneMappingExposure = 1.16;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -208,12 +208,16 @@ export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }
       new THREE.Color(0x6499ff),
     ];
 
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const onPointerMove = (e: MouseEvent) => {
+      if (isTouchDevice) return;
       pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.ty = -(e.clientY / window.innerHeight) * 2 + 1;
     };
-    window.addEventListener('mousemove', onPointerMove, { passive: true });
+    if (!isTouchDevice) {
+      window.addEventListener('mousemove', onPointerMove, { passive: true });
+    }
 
     const onResize = () => {
       const sz = getSize();
@@ -223,16 +227,26 @@ export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }
     };
     window.addEventListener('resize', onResize);
 
+    // Pause WebGL render loop automatically whenever the hero scrolls out of viewport
+    let isInView = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isInView = Boolean(entries[0]?.isIntersecting);
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(container);
+
     const clock = new THREE.Clock();
     let rafId = 0;
     let currentFocusAngle = 0;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
-      if (document.hidden) return;
+      if (document.hidden || !isInView) return;
 
       const t = clock.getElapsedTime();
-      const idx = Math.min(count - 1, Math.max(0, activeIndexRef.current));
+      const idx = Math.floor(t / 6.5) % count;
       const sz = getSize();
       const baseCamZ = sz.w < 640 ? 9.4 : sz.w < 1024 ? 7.9 : 6.75;
 
@@ -240,13 +254,13 @@ export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }
       pointer.y += (pointer.ty - pointer.y) * 0.045;
 
       const targetAngle = -screenMeshes[idx].baseAngle;
-      currentFocusAngle += (targetAngle - currentFocusAngle) * 0.065;
+      currentFocusAngle += (targetAngle - currentFocusAngle) * 0.055;
       stageGroup.rotation.y = currentFocusAngle * 0.65 + pointer.x * 0.08;
       stageGroup.position.x = -Math.sin(screenMeshes[idx].baseAngle) * 1.45;
 
       screenMeshes.forEach((item, i) => {
         const isFocused = i === idx;
-        const targetY = (isFocused ? 0.24 : 0.05) + Math.sin(t * 0.9 + i * 1.3) * 0.06;
+        const targetY = (isFocused ? 0.24 : 0.05) + Math.sin(t * 0.9 + i * 1.3) * 0.05;
         const targetScale = isFocused ? 1.07 : 0.92;
         item.group.position.y += (targetY - item.group.position.y) * 0.08;
         const s = item.group.scale.x + (targetScale - item.group.scale.x) * 0.08;
@@ -273,7 +287,10 @@ export const HeroCinema3D: React.FC<HeroCinema3DProps> = ({ reels, activeIndex }
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('mousemove', onPointerMove);
+      observer.disconnect();
+      if (!isTouchDevice) {
+        window.removeEventListener('mousemove', onPointerMove);
+      }
       window.removeEventListener('resize', onResize);
       createdTextures.forEach((t) => t.dispose());
       renderer.dispose();

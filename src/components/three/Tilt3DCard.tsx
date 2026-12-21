@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 
 interface Tilt3DCardProps {
   children: React.ReactNode;
@@ -8,18 +8,20 @@ interface Tilt3DCardProps {
   onClick?: () => void;
 }
 
+/**
+ * Zero-re-render 3D tilt wrapper: mutates GPU transform directly on the DOM node
+ * and automatically skips mouse tilt on touchscreens so scrolling stays buttery smooth.
+ */
 export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
   children,
   className = '',
-  maxTilt = 9,
-  glare = true,
+  maxTilt = 7,
   onClick,
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const [style, setStyle] = useState<React.CSSProperties>({});
-  const [glarePos, setGlarePos] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (maxTilt <= 0 || window.matchMedia('(pointer: coarse)').matches) return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -27,22 +29,15 @@ export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
     const py = (e.clientY - rect.top) / rect.height;
     const rx = (0.5 - py) * maxTilt * 2;
     const ry = (px - 0.5) * maxTilt * 2;
-
-    setStyle({
-      transform: `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(8px)`,
-      transition: 'transform 120ms ease-out',
-    });
-    if (glare) {
-      setGlarePos({ x: px * 100, y: py * 100, opacity: 0.22 });
-    }
+    el.style.transition = 'transform 120ms ease-out';
+    el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateZ(4px)`;
   };
 
   const handleLeave = () => {
-    setStyle({
-      transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
-      transition: 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
-    });
-    setGlarePos((prev) => ({ ...prev, opacity: 0 }));
+    const el = cardRef.current;
+    if (!el) return;
+    el.style.transition = 'transform 400ms cubic-bezier(0.22, 1, 0.36, 1)';
+    el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
   };
 
   return (
@@ -51,19 +46,9 @@ export const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       onClick={onClick}
-      style={style}
-      className={`relative will-change-transform ${className}`}
+      className={`relative ${className}`}
     >
       {children}
-      {glare && (
-        <div
-          className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
-          style={{
-            opacity: glarePos.opacity,
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255,255,255,0.45), rgba(232,42,30,0.12) 35%, transparent 70%)`,
-          }}
-        />
-      )}
     </div>
   );
 };

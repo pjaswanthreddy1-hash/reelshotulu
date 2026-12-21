@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Play,
   ArrowUpRight,
@@ -23,11 +23,10 @@ interface CustomerSiteProps {
 }
 
 export const CustomerSite: React.FC<CustomerSiteProps> = ({ data }) => {
-  const [timecode, setTimecode] = useState('00:00:00:00');
+  const timecodeRef = useRef<HTMLSpanElement | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState('');
   const [slateVisible, setSlateVisible] = useState(true);
-  const [heroReelIndex, setHeroReelIndex] = useState(0);
 
   const visibleReels = useMemo(() => data.reels.filter((r) => r.visible), [data.reels]);
 
@@ -36,16 +35,13 @@ export const CustomerSite: React.FC<CustomerSiteProps> = ({ data }) => {
     return () => clearTimeout(timer);
   }, []);
 
+  // Zero-re-render scroll timecode update via direct DOM ref + rAF throttling
   useEffect(() => {
-    if (visibleReels.length <= 1) return;
-    const id = setInterval(() => {
-      setHeroReelIndex((prev) => (prev + 1) % Math.min(visibleReels.length, 5));
-    }, 6500);
-    return () => clearInterval(id);
-  }, [visibleReels.length]);
-
-  useEffect(() => {
-    const onScroll = () => {
+    let ticking = false;
+    const updateTimecode = () => {
+      ticking = false;
+      const el = timecodeRef.current;
+      if (!el) return;
       const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
       const totalFrames = Math.floor(progress * 60 * 24);
@@ -53,11 +49,17 @@ export const CustomerSite: React.FC<CustomerSiteProps> = ({ data }) => {
       const totalSecs = Math.floor(totalFrames / 24);
       const secs = totalSecs % 60;
       const mins = Math.floor(totalSecs / 60);
-      setTimecode(
-        `00:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`
-      );
+      el.textContent = `00:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateTimecode);
+      }
+    };
+
+    updateTimecode();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -208,8 +210,8 @@ export const CustomerSite: React.FC<CustomerSiteProps> = ({ data }) => {
         </div>
       )}
 
-      {/* Sleek Deep Slate Architectural Header (High-Contrast with Fiery-S Logo) */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#121520]/95 backdrop-blur-xl text-white">
+      {/* Sleek Deep Slate Architectural Header (Solid GPU-friendly composite, zero scroll lag) */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#121520]/98 text-white">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
@@ -239,7 +241,7 @@ export const CustomerSite: React.FC<CustomerSiteProps> = ({ data }) => {
             <div className="hidden xl:flex items-center gap-2 font-mono-tech text-[11px] text-zinc-400 pr-2 border-r border-white/15">
               <span className="w-2 h-2 rounded-full bg-[#FF4D3B] rec-blink" />
               <span>REC</span>
-              <span className="text-white">{timecode}</span>
+              <span ref={timecodeRef} className="text-white">00:00:00:00</span>
             </div>
 
             {data.sections.showBooking && (
@@ -289,7 +291,7 @@ export const CustomerSite: React.FC<CustomerSiteProps> = ({ data }) => {
             <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-[#D9251A]/15 blur-[130px]" />
             <div className="pointer-events-none absolute bottom-10 right-10 w-[520px] h-[320px] rounded-full bg-amber-500/12 blur-[120px]" />
 
-            <HeroCinema3D reels={stageReels} activeIndex={heroReelIndex} />
+            <HeroCinema3D reels={stageReels} />
 
             {/* Balanced warm-charcoal contrast scrim */}
             <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#141722]/75 via-[#141722]/38 to-[#141722]/92" />
