@@ -3,7 +3,7 @@ import type { BookingInquiry, SiteData } from '../types';
 const TOKEN_KEY = 'reelshotulu_admin_token';
 const LOCAL_SITE_CACHE_KEY = 'reelshotulu_site_preview_v1';
 
-export type StorageMode = 'vercel-kv' | 'local-file' | 'memory-preview' | 'offline-cache';
+export type StorageMode = 'github' | 'vercel-kv' | 'local-file' | 'memory-preview' | 'offline-cache';
 
 export function getStoredToken(): string {
   try {
@@ -184,10 +184,12 @@ export async function deleteBookingApi(id: string): Promise<BookingInquiry[]> {
 }
 
 /**
- * Uploads media to local Express server when available; if on Vercel serverless,
- * compresses image thumbnails cleanly to a Data URL so they still work in KV/preview!
+ * Uploads media to:
+ * 1) Local Express server (/api/upload multipart -> server/uploads/) when running locally
+ * 2) GitHub Repo Storage via Vercel (/api/upload JSON base64 -> cms-media/) when GITHUB_TOKEN is set
+ * 3) Compressed Data URL fallback for images if in preview mode
  */
-export async function uploadMediaFile(file: File): Promise<{ url: string; mode: 'server' | 'inline' }> {
+export async function uploadMediaFile(file: File): Promise<{ url: string; mode: 'server' | 'github' | 'inline' }> {
   const token = getStoredToken();
   const form = new FormData();
   form.append('file', file);
@@ -203,7 +205,29 @@ export async function uploadMediaFile(file: File): Promise<{ url: string; mode: 
       return { url: json.url, mode: 'server' };
     }
   } catch {
-    // fall through to inline compression for images
+    // fall through to GitHub JSON upload
+  }
+
+  // On Vercel with GITHUB_TOKEN: upload images or clips <= 3.2MB directly to cms-media/ in GitHub
+  const MAX_VERCEL_UPLOAD_BYTES = 3.2 * 1024 * 1024;
+  if (file.size <= MAX_VERCEL_UPLOAD_BYTES) {
+    try {
+      const base64 = await fileToBase64(file);
+      const ghRes = await fetch('/api/upload', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ filename: file.name, base64 }),
+      });
+      if (ghRes.ok) {
+        const json = await ghRes.json();
+        return { url: json.url, mode: 'github' };
+      }
+    } catch {
+      // fall through
+    }
   }
 
   if (file.type.startsWith('image/')) {
@@ -212,8 +236,21 @@ export async function uploadMediaFile(file: File): Promise<{ url: string; mode: 
   }
 
   throw new Error(
-    'Direct large video upload requires local server mode or a hosted link (Instagram Reel / YouTube / Cloudinary / Vercel Blob URL).'
+    'Videos over 3MB cannot be uploaded directly through Vercel Serverless (4.5MB Vercel limit). Paste an Instagram Reel URL, YouTube Shorts URL, or a direct hosted MP4 link (Cloudinary / GitHub raw URL).'
   );
+}
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const str = String(reader.result || '');
+      const commaIdx = str.indexOf(',');
+      resolve(commaIdx >= 0 ? str.slice(commaIdx + 1) : str);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 }
 
 function compressImageToDataUrl(file: File, maxDim: number, quality: number): Promise<string> {

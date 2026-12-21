@@ -535,11 +535,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               {navItems.find((n) => n.id === tab)?.label}
             </h2>
             <p className="font-mono-tech text-[10px] text-zinc-400 uppercase tracking-wider">
-              {currentMode === 'vercel-kv'
-                ? 'CLOUD SYNC ACTIVE (VERCEL KV)'
-                : currentMode === 'local-file'
-                  ? 'LOCAL PERSISTENT STORAGE ACTIVE'
-                  : 'PREVIEW MODE (CONNECT VERCEL KV FOR MULTI-DEVICE SYNC)'}
+              {currentMode === 'github'
+                ? 'GITHUB REPO SYNC ACTIVE (PERMANENT STORAGE)'
+                : currentMode === 'vercel-kv'
+                  ? 'CLOUD SYNC ACTIVE (VERCEL KV)'
+                  : currentMode === 'local-file'
+                    ? 'LOCAL PERSISTENT STORAGE ACTIVE'
+                    : 'PREVIEW MODE (ADD GITHUB_TOKEN ON VERCEL FOR PERMANENT SYNC)'}
             </p>
           </div>
 
@@ -621,7 +623,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
               <div className="rounded-2xl border border-white/10 bg-[#0b0c12] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-[#E82A1E]/20 border border-[#E82A1E]/40 flex items-center justify-center text-[#FF5747] shrink-0">
-                    {currentMode === 'vercel-kv' ? (
+                    {currentMode === 'github' || currentMode === 'vercel-kv' ? (
                       <Cloud className="w-5 h-5" />
                     ) : (
                       <HardDrive className="w-5 h-5" />
@@ -633,11 +635,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       <span className="text-[#FF5747] uppercase">{currentMode}</span>
                     </div>
                     <p className="text-xs text-zinc-400 mt-1 max-w-2xl">
-                      {currentMode === 'vercel-kv'
-                        ? 'Connected to Upstash Redis / Vercel KV! Every change published here instantly syncs globally across all customer devices.'
-                        : currentMode === 'local-file'
-                          ? 'Running on local Studio Server — all edits, bookings, and uploaded MP4/JPG files persist directly to server/data/ & server/uploads/.'
-                          : 'Running in Vercel Zero-Config Preview mode. Attach a free Upstash Redis store in Vercel Storage to persist Admin changes across all devices.'}
+                      {currentMode === 'github'
+                        ? 'Connected directly to your GitHub Repository! Every change and booking is saved permanently to cms-data/ in GitHub and goes live immediately across all devices.'
+                        : currentMode === 'vercel-kv'
+                          ? 'Connected to Upstash Redis / Vercel KV! Every change published here instantly syncs globally across all customer devices.'
+                          : currentMode === 'local-file'
+                            ? 'Running on local Studio Server — all edits, bookings, and uploaded MP4/JPG files persist directly to server/data/ & server/uploads/.'
+                            : 'Running in Vercel Preview mode. Add GITHUB_TOKEN in Vercel Environment Variables to save all Admin edits & bookings permanently in your GitHub repository.'}
                     </p>
                   </div>
                 </div>
@@ -2536,23 +2540,29 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </section>
               </div>
 
-              {/* GitHub + Vercel Hosting Checklist */}
+              {/* GitHub Token + Vercel Hosting Checklist */}
               <section className="rounded-2xl border border-[#E82A1E]/35 bg-gradient-to-br from-[#16090a] via-[#0b0c12] to-[#0b0c12] p-6 space-y-3">
                 <div className="font-mono-tech text-[10px] tracking-[0.22em] text-[#FF5747] uppercase">
-                  GITHUB + VERCEL DEPLOYMENT READY
+                  GITHUB TOKEN + VERCEL DEPLOYMENT READY
                 </div>
                 <h3 className="font-syne font-bold text-white text-lg">
-                  How to Host on Vercel with Permanent Multi-Device Admin Sync
+                  Save All Admin Changes Directly to Your GitHub Repo (No Extra Database!)
                 </h3>
                 <ol className="list-decimal list-inside text-xs sm:text-sm text-zinc-300 space-y-1.5 leading-relaxed">
-                  <li>Push this repository to GitHub and import it inside Vercel (Vite + Serverless `/api/*` auto-detected via `vercel.json`).</li>
                   <li>
-                    In Vercel Dashboard → <strong>Storage</strong> → create a free <strong>Upstash Redis</strong> database and connect it to the project (auto-sets `KV_REST_API_URL` &amp; `KV_REST_API_TOKEN`).
+                    In GitHub → <strong>Settings → Developer settings → Fine-grained tokens → Generate new token</strong>.
                   </li>
                   <li>
-                    In Vercel → <strong>Settings → Environment Variables</strong>, set `ADMIN_PASSWORD` and `AUTH_SECRET`, then redeploy.
+                    Select <strong>Only select repositories → reelshotulu</strong>, and grant <strong>Contents: Read and write</strong>.
                   </li>
-                  <li>Done! Any edit your brother publishes from `/admin` on his phone instantly updates the live website worldwide.</li>
+                  <li>
+                    In Vercel → <strong>Settings → Environment Variables</strong>, add:
+                    <code className="ml-1 text-[#FF7D6B]">GITHUB_TOKEN</code>,{' '}
+                    <code className="text-[#FF7D6B]">GITHUB_REPO=pjaswanthreddy1-hash/reelshotulu</code>,{' '}
+                    <code className="text-[#FF7D6B]">ADMIN_PASSWORD</code>, and{' '}
+                    <code className="text-[#FF7D6B]">AUTH_SECRET</code>, then Redeploy.
+                  </li>
+                  <li>Done! Every edit, booking, and uploaded thumbnail/clip saves permanently to <code className="text-white">cms-data/</code> in GitHub and goes live immediately.</li>
                 </ol>
               </section>
             </div>

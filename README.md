@@ -52,10 +52,13 @@ This project includes `vercel.json` and Vercel Serverless Functions in `/api/` (
 2. **Import into Vercel**:
    - Go to [vercel.com/new](https://vercel.com/new) and import your GitHub repo.
    - Vercel automatically uses Vite + `vercel.json` (`buildCommand: npm run build`, `outputDirectory: dist`, plus `/api/*` serverless routes).
-3. **Enable Permanent Cloud Storage for Admin Panel (Recommended — Free Tier)**:
-   - In your Vercel project → **Storage** → Create an **Upstash Redis** database and connect it to your project.
-   - Vercel automatically injects `KV_REST_API_URL` & `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` & `UPSTASH_REDIS_REST_TOKEN`).
-   - Add two Environment Variables in Vercel → **Settings → Environment Variables**:
-     - `ADMIN_PASSWORD` = your brother's chosen secret passcode
-     - `AUTH_SECRET` = any long random string
-   - Redeploy — now every edit from `/admin` on mobile or desktop persists permanently across the entire globe!
+3. **Enable Permanent Admin Sync via GitHub Token (No Extra Database Needed!)**:
+   - In GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - Choose **Only select repositories → `reelshotulu`**, and under **Repository permissions** set **Contents: Read and write**.
+   - In Vercel → **Settings → Environment Variables**, add:
+     - `GITHUB_TOKEN` = your generated fine-grained token
+     - `GITHUB_REPO` = `pjaswanthreddy1-hash/reelshotulu`
+     - `GITHUB_BRANCH` = `main`
+     - `ADMIN_PASSWORD` = your brother's chosen Admin passcode
+     - `AUTH_SECRET` = any random 32+ character secret
+   - Redeploy — now every Admin edit, booking inquiry, and uploaded media file saves directly into `cms-data/` & `cms-media/` in your GitHub repo (`[skip ci]` so it goes live immediately without wasting Vercel build minutes)!
