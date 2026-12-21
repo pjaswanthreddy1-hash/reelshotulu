@@ -94,6 +94,89 @@ export const EditingBayStory: React.FC<EditingBayStoryProps> = ({
 
   const finalVideoRef = useRef<HTMLVideoElement | null>(null);
   const rawVideoRef = useRef<HTMLVideoElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const dragStateRef = useRef<{
+    active: boolean;
+    pointerId: number | null;
+    startX: number;
+    startY: number;
+    lockedAxis: 'none' | 'x' | 'y';
+  }>({ active: false, pointerId: null, startX: 0, startY: 0, lockedAxis: 'none' });
+
+  const updateSplitFromClientX = (clientX: number) => {
+    const el = stageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setSplitPercent(Math.min(95, Math.max(5, Math.round(pct))));
+  };
+
+  const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse') {
+      dragStateRef.current = {
+        active: true,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lockedAxis: 'x',
+      };
+      e.currentTarget.setPointerCapture(e.pointerId);
+      updateSplitFromClientX(e.clientX);
+    } else {
+      // Touch: do not capture immediately so vertical page scrolling stays 100% native
+      dragStateRef.current = {
+        active: true,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lockedAxis: 'none',
+      };
+    }
+  };
+
+  const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const st = dragStateRef.current;
+    if (!st.active || st.pointerId !== e.pointerId) return;
+
+    if (st.lockedAxis === 'none') {
+      const dx = Math.abs(e.clientX - st.startX);
+      const dy = Math.abs(e.clientY - st.startY);
+      if (dx < 8 && dy < 8) return;
+      if (dx > dy * 1.25) {
+        st.lockedAxis = 'x';
+      } else {
+        st.lockedAxis = 'y';
+        st.active = false;
+        return;
+      }
+    }
+
+    if (st.lockedAxis === 'x') {
+      updateSplitFromClientX(e.clientX);
+    }
+  };
+
+  const handleStagePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    const st = dragStateRef.current;
+    if (st.pointerId === e.pointerId) {
+      st.active = false;
+      st.pointerId = null;
+      st.lockedAxis = 'none';
+    }
+  };
+
+  const handleKnobPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    dragStateRef.current = {
+      active: true,
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      lockedAxis: 'x',
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    updateSplitFromClientX(e.clientX);
+  };
 
   const rawVideoSrc = editingBay?.rawVideoUrl?.trim() || '';
   const finalVideoSrc = editingBay?.finalVideoUrl?.trim() || '';
@@ -194,8 +277,15 @@ export const EditingBayStory: React.FC<EditingBayStoryProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Live Synchronized Dual-Video (or Image Fallback) Split-Screen Slider */}
-        <div className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-white/10 bg-[#0d0f17] aspect-[9/14] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[480px] select-none overflow-hidden">
+        {/* Left: Live Synchronized Dual-Video Split-Screen (Vertical scroll stays native on phone!) */}
+        <div
+          ref={stageRef}
+          onPointerDown={handleStagePointerDown}
+          onPointerMove={handleStagePointerMove}
+          onPointerUp={handleStagePointerEnd}
+          onPointerCancel={handleStagePointerEnd}
+          className="lg:col-span-5 relative border-b lg:border-b-0 lg:border-r border-white/10 bg-[#0d0f17] aspect-[9/14] sm:aspect-[16/11] lg:aspect-auto lg:min-h-[480px] select-none overflow-hidden touch-pan-y cursor-ew-resize"
+        >
           {hasVideoMode ? (
             <>
               {/* RIGHT / BASE LAYER: FINAL GRADED VIDEO */}
@@ -256,70 +346,93 @@ export const EditingBayStory: React.FC<EditingBayStoryProps> = ({
 
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
 
-          {/* Split Line & Handle */}
+          {/* Split Line & Dedicated Touch-Grab Handle (only handle blocks vertical scroll) */}
           <div
-            className="absolute top-0 bottom-0 w-[2px] bg-[#D9251A] shadow-[0_0_20px_rgba(217,37,26,1)] pointer-events-none z-10"
+            className="absolute top-0 bottom-0 w-[2px] bg-[#D9251A] shadow-[0_0_20px_rgba(217,37,26,1)] z-20 pointer-events-none"
             style={{ left: `${splitPercent}%` }}
           >
-            <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#141722] border-2 border-[#D9251A] flex items-center justify-center shadow-lg">
+            <div
+              onPointerDown={handleKnobPointerDown}
+              onPointerMove={handleStagePointerMove}
+              onPointerUp={handleStagePointerEnd}
+              onPointerCancel={handleStagePointerEnd}
+              role="slider"
+              aria-label="Drag handle to compare raw footage and final graded video"
+              aria-valuemin={5}
+              aria-valuemax={95}
+              aria-valuenow={splitPercent}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowLeft') setSplitPercent((p) => Math.max(5, p - 4));
+                if (e.key === 'ArrowRight') setSplitPercent((p) => Math.min(95, p + 4));
+              }}
+              className="pointer-events-auto touch-none absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#141722] border-2 border-[#D9251A] flex items-center justify-center shadow-[0_0_24px_rgba(217,37,26,0.75)] cursor-ew-resize"
+            >
               <SlidersHorizontal className="w-4 h-4 text-white" />
             </div>
           </div>
 
           {/* Labels */}
-          <div className="absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#141722]/90 border border-white/15 font-mono-tech text-[10px] tracking-widest text-zinc-200 uppercase">
+          <div className="pointer-events-none absolute top-3 left-3 z-10 px-2.5 py-1 bg-[#141722]/90 border border-white/15 font-mono-tech text-[10px] tracking-widest text-zinc-200 uppercase">
             {hasVideoMode ? 'RAW VIDEO' : 'RAW CLIP'}
           </div>
-          <div className="absolute top-3 right-3 z-10 px-2.5 py-1 bg-[#D9251A] font-mono-tech text-[10px] tracking-widest text-white uppercase">
-            {hasVideoMode ? 'FINAL REEL' : 'FINAL REEL'}
+          <div className="pointer-events-none absolute top-3 right-3 z-10 px-2.5 py-1 bg-[#D9251A] font-mono-tech text-[10px] tracking-widest text-white uppercase">
+            FINAL REEL
           </div>
 
-          {/* Full-frame Touch & Mouse Range Slider */}
-          <input
-            type="range"
-            min={5}
-            max={95}
-            value={splitPercent}
-            onChange={(e) => setSplitPercent(Number(e.target.value))}
-            aria-label="Drag to compare raw footage and final graded video"
-            className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20 touch-none"
-          />
-
-          {/* Bottom Control Strip (Above slider via z-30 so buttons stay clickable!) */}
-          <div className="absolute bottom-3 inset-x-3 z-30 flex items-center justify-between gap-2 font-mono-tech text-[10px] text-zinc-200 bg-[#141722]/90 border border-white/15 px-3 py-1.5 backdrop-blur-md">
-            <div className="flex items-center gap-2">
-              {hasVideoMode && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
-                    className="w-6 h-6 bg-[#D9251A] hover:bg-[#ef3226] text-white flex items-center justify-center cursor-pointer"
-                    aria-label={isPlaying ? 'Pause comparison videos' : 'Play comparison videos'}
-                  >
-                    {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-white ml-0.5" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMuted((m) => !m)}
-                    className="w-6 h-6 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
-                    aria-label={muted ? 'Unmute final reel' : 'Mute final reel'}
-                  >
-                    {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleRestart}
-                    className="w-6 h-6 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
-                    aria-label="Restart synced videos"
-                  >
-                    <RotateCcw className="w-3 h-3" />
-                  </button>
-                </>
-              )}
-              {!hasVideoMode && <span>4K • 60FPS</span>}
+          {/* Bottom Control Strip with dedicated one-thumb slider for phones */}
+          <div
+            onPointerDown={(e) => e.stopPropagation()}
+            className="absolute bottom-3 inset-x-3 z-30 space-y-2 font-mono-tech text-[10px] text-zinc-200 bg-[#141722]/92 border border-white/15 px-3 py-2 backdrop-blur-md"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="text-[9px] text-zinc-400 shrink-0">RAW</span>
+              <input
+                type="range"
+                min={5}
+                max={95}
+                value={splitPercent}
+                onChange={(e) => setSplitPercent(Number(e.target.value))}
+                aria-label="Compare raw clip and final reel"
+                className="w-full accent-[#D9251A] h-1.5 cursor-pointer touch-none"
+              />
+              <span className="text-[9px] text-[#FF6B57] shrink-0">FINAL</span>
             </div>
-            <span className="text-[#FF6B57] font-semibold">SLIDE ◄ ►</span>
-            <span>{hasVideoMode ? videoTimecode : 'GRADED'}</span>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                {hasVideoMode && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setIsPlaying((p) => !p)}
+                      className="w-6 h-6 bg-[#D9251A] hover:bg-[#ef3226] text-white flex items-center justify-center cursor-pointer"
+                      aria-label={isPlaying ? 'Pause comparison videos' : 'Play comparison videos'}
+                    >
+                      {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-white ml-0.5" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMuted((m) => !m)}
+                      className="w-6 h-6 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                      aria-label={muted ? 'Unmute final reel' : 'Mute final reel'}
+                    >
+                      {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleRestart}
+                      className="w-6 h-6 bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer"
+                      aria-label="Restart synced videos"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                    </button>
+                  </>
+                )}
+                {!hasVideoMode && <span>4K • 60FPS</span>}
+              </div>
+              <span className="text-zinc-400">DRAG HANDLE OR BAR</span>
+              <span>{hasVideoMode ? videoTimecode : 'GRADED'}</span>
+            </div>
           </div>
         </div>
 
