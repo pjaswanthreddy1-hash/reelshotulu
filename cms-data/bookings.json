@@ -1,0 +1,30 @@
+[
+  {
+    "id": "bk-1e2d7ba3",
+    "name": "Sikindar Rathod",
+    "phone": "7760382748",
+    "email": "",
+    "serviceType": "Birthdays",
+    "eventDate": "2026-12-22",
+    "location": "Hyderabad",
+    "budget": "SINGLE REEL SHOOT",
+    "storyBrief": "Chandanagar",
+    "status": "new",
+    "notes": "",
+    "createdAt": "2026-12-21T17:01:50.394Z"
+  },
+  {
+    "id": "bk-sample-1",
+    "name": "Sample Inquiry",
+    "phone": "98480 00000",
+    "email": "client@example.com",
+    "serviceType": "New Car Delivery Videos",
+    "eventDate": "2026-12-28",
+    "location": "Hyderabad",
+    "budget": "Single Reel Shoot",
+    "storyBrief": "Sample booking request — incoming client call sheets from your website will appear right here.",
+    "status": "new",
+    "notes": "Delete or mark archived once you start receiving real inquiries.",
+    "createdAt": "2026-12-21T17:01:50.130Z"
+  }
+]
