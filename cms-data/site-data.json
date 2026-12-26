@@ -59,7 +59,8 @@
     "Weddings",
     "Car Delivery",
     "Devotional",
-    "Corporate"
+    "Corporate",
+    "Brand item promotion"
   ],
   "services": [
     {
@@ -506,5 +507,5 @@
     "showDigitalCard": true,
     "showBooking": true
   },
-  "updatedAt": "2026-12-26T07:58:26.455Z"
+  "updatedAt": "2026-12-26T08:01:11.329Z"
 }
