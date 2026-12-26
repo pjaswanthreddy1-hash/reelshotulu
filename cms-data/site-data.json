@@ -310,7 +310,7 @@
       "id": "reel-car-1",
       "title": "Brand item promotion reel",
       "client": "Item promotion sample",
-      "category": "Corporate",
+      "category": "Brand item promotion",
       "location": "Hyderabad",
       "duration": "0:31",
       "views": "SAME-DAY CUT",
@@ -507,5 +507,5 @@
     "showDigitalCard": true,
     "showBooking": true
   },
-  "updatedAt": "2026-12-26T08:01:11.329Z"
+  "updatedAt": "2026-12-26T08:02:36.383Z"
 }
